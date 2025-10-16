@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>iPod Classic Player</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="manifest" href="manifest.json" />
+</head>
+<body>
+<div class="device">
+  <div class="screen">
+    <div class="display-top">
+      <div id="now-title">曲をアップロードしてください</div>
+      <div id="now-sub">—</div>
+    </div>
+    <div class="display-mid">
+      <div id="artwork" class="artwork"> </div>
+      <div class="time-row">
+        <span id="cur">0:00</span>
+        <input id="seek" type="range" min="0" max="100" value="0" step="1">
+        <span id="dur">0:00</span>
+      </div>
+    </div>
+    <div class="display-bottom">
+      <div class="left-label">Shuffle: <span id="shuf-ind">OFF</span></div>
+      <div class="right-label">Repeat: <span id="rep-ind">OFF</span></div>
+    </div>
+  </div>
+
+  <div class="wheel" id="wheel">
+    <div class="wheel-top" id="menu">MENU</div>
+    <div class="wheel-center" id="center">OK</div>
+    <button class="wheel-btn left" id="prev">◀◀</button>
+    <button class="wheel-btn right" id="next">▶▶</button>
+    <button class="wheel-btn bottom" id="play">▶︎</button>
+  </div>
+
+  <div class="list-area">
+    <div class="upload">
+      <label for="fileInput" class="upload-label">＋ 曲を追加</label>
+      <input id="fileInput" type="file" accept="audio/*" multiple style="display:none" />
+      <button id="clearAll" class="small">全削除</button>
+    </div>
+    <ul id="playlist"></ul>
+  </div>
+</div>
+
+<!-- hidden audio -->
+<audio id="audio" crossorigin="anonymous"></audio>
+
+<script src="idb.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
